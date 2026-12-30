@@ -25,9 +25,8 @@
     section p { color: #5d5658; }
     h2 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
     ol { display: grid; gap: 8px; margin: 0; padding-left: 22px; color: #5d5658; }
-    .endereco { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; }
-    .endereco b { color: #1b1718; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
-    button { min-height: 44px; padding: 8px 18px; border: 2px solid #1b1718; border-radius: 22px; background: #fff; color: #1b1718; font: inherit; font-weight: 500; cursor: pointer; }
+    section li b { color: #1b1718; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+    button { min-height: 32px; margin: 2px 0; padding: 2px 14px; border: 2px solid #1b1718; border-radius: 22px; background: #fff; color: #1b1718; font: inherit; font-weight: 500; cursor: pointer; }
     button:hover { background: #1b1718; color: #fff; }
     section a { color: #790000; }
     section :focus-visible { outline-color: #d3282c; }
@@ -41,16 +40,13 @@
     <p>Sua jornada, os conteúdos e os prazos do PDI em um só lugar.</p>
     <a class="entrar" href="https://script.google.com/a/macros/mectria.com/s/AKfycbzXYkvEVhG3jyTBoHKDmuf_GZY8akbeoVK_I1b7DOXVpS0It-RgCHu1mxcsLhDcCFOv9A/exec">Entrar com o e-mail da MecTRIA</a>
     <section>
-      <h2>Apareceu “Não foi possível abrir o arquivo”?</h2>
-      <p>Isso acontece quando o navegador está com mais de uma conta do Google. Para entrar:</p>
+      <h2>Não abriu?</h2>
+      <p>Se aparecer um erro do Google, faça nesta ordem:</p>
       <ol>
-        <li>Abra uma janela anônima. No computador, Ctrl + Shift + N. No celular, menu do navegador e “Nova guia anônima”.</li>
-        <li>Cole este endereço:
-          <div class="endereco"><b id="endereco">mototech014.github.io/pdi</b><button type="button" id="copiar">Copiar</button></div>
-        </li>
-        <li>Entre só com o seu e-mail @mectria.com.</li>
+        <li><a href="https://accounts.google.com/AccountChooser?hd=mectria.com&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fmectria.com%2Fs%2FAKfycbzXYkvEVhG3jyTBoHKDmuf_GZY8akbeoVK_I1b7DOXVpS0It-RgCHu1mxcsLhDcCFOv9A%2Fexec">Escolha a sua conta da MecTRIA</a>.</li>
+        <li>Se não resolver, abra uma janela anônima, cole <b id="endereco">mototech014.github.io/pdi</b> <button type="button" id="copiar">Copiar</button> e entre com o seu e-mail @mectria.com.</li>
       </ol>
-      <p><a href="https://accounts.google.com/AccountChooser?hd=mectria.com&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fmectria.com%2Fs%2FAKfycbzXYkvEVhG3jyTBoHKDmuf_GZY8akbeoVK_I1b7DOXVpS0It-RgCHu1mxcsLhDcCFOv9A%2Fexec">Trocar de conta do Google</a></p>
+      <p>O seu progresso fica salvo na sua conta da MecTRIA, não no navegador. Ele aparece em qualquer aparelho e também na janela anônima.</p>
     </section>
   </main>
   <script>
