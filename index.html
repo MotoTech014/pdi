@@ -18,9 +18,21 @@
     h1 b { font-weight: 600; }
     p { margin: 0; color: #ddd3d4; }
     main > p { font-size: 19px; }
-    a.entrar { display: grid; place-items: center; min-height: 60px; margin-top: 12px; padding: 12px 24px; border-radius: 30px; background: #fff; color: #1b1718; font-size: 18px; font-weight: 600; text-decoration: none; text-align: center; }
-    a.entrar:hover { background: #f1dede; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    form { display: grid; gap: 10px; margin-top: 12px; }
+    form[hidden] { display: none; }
+    label { font-size: 17px; font-weight: 500; }
+    input { width: 100%; min-height: 60px; padding: 12px 20px; border: 2px solid #fff; border-radius: 16px; background: rgba(0, 0, 0, .45); color: #fff; font: inherit; font-size: 19px; }
+    input::placeholder { color: #b9abad; }
+    #codigo { font-size: 28px; font-weight: 600; letter-spacing: .3em; }
+    button.entrar { min-height: 60px; padding: 12px 24px; border: 0; border-radius: 30px; background: #fff; color: #1b1718; font-size: 18px; font-weight: 600; }
+    button.entrar:hover { background: #f1dede; color: #1b1718; }
+    button:disabled { opacity: .6; cursor: default; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+    .acoes button { border-color: rgba(255, 255, 255, .5); background: none; color: #fff; min-height: 44px; }
+    #recado { font-size: 16px; }
+    #recado:empty { display: none; }
+    #recado.erro { padding: 12px 16px; border-radius: 12px; background: #fff; color: #790000; font-weight: 500; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     section { display: grid; gap: 10px; margin-top: 20px; padding: 22px 24px; border-radius: 16px; background: #fff; color: #1b1718; font-size: 16px; }
     section p { color: #5d5658; }
     h2 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
@@ -38,22 +50,80 @@
     <img class="logo" alt="MecTRIA" width="126" height="40" src="data:image/webp;base64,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">
     <h1><b>PDI</b> 2027.1</h1>
     <p>Sua jornada, os conteúdos e os prazos do PDI em um só lugar.</p>
-    <a class="entrar" href="https://accounts.google.com/AccountChooser?hd=mectria.com&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fmectria.com%2Fs%2FAKfycbzXYkvEVhG3jyTBoHKDmuf_GZY8akbeoVK_I1b7DOXVpS0It-RgCHu1mxcsLhDcCFOv9A%2Fexec">Entrar com o e-mail da MecTRIA</a>
+    <form id="pedir">
+      <label for="email">Seu e-mail da MecTRIA</label>
+      <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="nome@mectria.com">
+      <button class="entrar">Receber o código</button>
+    </form>
+    <form id="entrar" hidden>
+      <label for="codigo">Código de 6 números</label>
+      <p>Enviado para <b id="para"></b>. Vale por 10 minutos.</p>
+      <input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required placeholder="000000">
+      <button class="entrar">Entrar</button>
+      <div class="acoes"><button type="button" id="outro">Enviar outro código</button><button type="button" id="trocar">Trocar o e-mail</button></div>
+    </form>
+    <p id="recado" role="status" aria-live="polite"></p>
     <section>
-      <h2>Não abriu?</h2>
-      <p>Entre sempre por esta página. Se você salvou o endereço da tela do PDI nos favoritos, troque por este: <b id="endereco">mototech014.github.io/pdi</b> <button type="button" id="copiar">Copiar</button></p>
-      <ol>
-        <li>Se o Google mostrar uma lista de contas, escolha a @mectria.com. Se ela não estiver na lista, use “Usar outra conta”.</li>
-        <li>Se aparecer “Não foi possível abrir o arquivo”, volte aqui e clique em Entrar de novo.</li>
-      </ol>
-      <p>O seu progresso fica salvo na sua conta da MecTRIA, não no navegador. Ele aparece em qualquer aparelho e também na janela anônima.</p>
+      <h2>Como funciona</h2>
+      <p>O código chega no seu e-mail @mectria.com. Você faz isso uma vez por aparelho, e a entrada vale por 7 dias.</p>
+      <p>Não chegou em 2 minutos? Olhe o spam e confira se escreveu o e-mail certo. Se continuar, fale com a Gestão de Pessoas.</p>
+      <p>O seu progresso fica salvo na plataforma, não no navegador. Ele aparece em qualquer aparelho.</p>
     </section>
   </main>
   <script>
-    document.getElementById('copiar').addEventListener('click', async e => {
-      try { await navigator.clipboard.writeText('https://mototech014.github.io/pdi/'); e.target.textContent = 'Copiado'; }
-      catch { getSelection().selectAllChildren(document.getElementById('endereco')); e.target.textContent = 'Agora copie'; }
+    const API = 'https://script.google.com/macros/s/AKfycbzXYkvEVhG3jyTBoHKDmuf_GZY8akbeoVK_I1b7DOXVpS0It-RgCHu1mxcsLhDcCFOv9A/exec', LUGAR = 'pdi_sessao', $ = id => document.getElementById(id);
+    try { if (JSON.parse(localStorage.getItem(LUGAR)).ate > Date.now()) location.replace('painel.html'); } catch (e) {}
+    let email = '', relogio = null;
+    const recado = (texto, erro) => { $('recado').textContent = texto; $('recado').className = erro ? 'erro' : ''; };
+    if (location.search === '?venceu') recado('A sua entrada venceu. Peça um novo código.');
+    async function chamar(acao, dados) {
+      for (let i = 0; ; i++) {
+        let r = null;
+        // Sem cookies: não importa quantas contas do Google o navegador tem.
+        try { r = JSON.parse(await (await fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ acao, dados }) })).text()); } catch (e) {}
+        if (r && r.ok) return r;
+        if (r && !r.ocupado) throw new Error(r.erro);
+        if (i >= 2) throw new Error('Sem resposta. Verifique a internet e tente de novo em um minuto.');
+        await new Promise(f => setTimeout(f, 2000 + Math.random() * 3000));
+      }
+    }
+    async function com(form, fazendo, funcao) {
+      const botoes = [...form.querySelectorAll('button')], b = botoes[0], antes = b.textContent;
+      botoes.forEach(x => { x.disabled = true; }); b.textContent = fazendo; recado('');
+      try { await funcao(); } catch (e) { recado(e.message, true); }
+      b.textContent = antes; botoes.forEach(x => { x.disabled = false; });
+      if (relogio) $('outro').disabled = true;
+    }
+    function contar(n) {
+      clearInterval(relogio);
+      const mostrar = () => { $('outro').textContent = n > 0 ? `Enviar outro código (${n} s)` : 'Enviar outro código'; $('outro').disabled = n > 0; if (n-- <= 0) { clearInterval(relogio); relogio = null; } };
+      relogio = setInterval(mostrar, 1000); mostrar();
+    }
+    async function enviar() {
+      const r = await chamar('pedirCodigo', { email });
+      $('para').textContent = email; $('pedir').hidden = true; $('entrar').hidden = false; $('codigo').value = ''; $('codigo').focus();
+      contar(r.espera || 60);
+    }
+    $('email').addEventListener('blur', e => { const v = e.target.value.trim(); if (v && !v.includes('@')) e.target.value = v + '@mectria.com'; });
+    $('pedir').addEventListener('submit', e => {
+      e.preventDefault();
+      email = $('email').value.trim().toLowerCase();
+      if (!/^[a-z0-9._-]{2,60}@mectria\.com$/.test(email)) return recado('Use o seu e-mail @mectria.com, não o Gmail pessoal nem o da UFTM.', true);
+      com(e.target, 'Enviando…', enviar);
     });
+    $('entrar').addEventListener('submit', e => {
+      e.preventDefault();
+      const codigo = $('codigo').value.replace(/\D/g, '');
+      if (codigo.length !== 6) return recado('Digite os 6 números do código.', true);
+      com(e.target, 'Entrando…', async () => {
+        const r = await chamar('entrar', { email, codigo });
+        try { localStorage.setItem(LUGAR, JSON.stringify({ sessao: r.sessao, ate: r.ate })); }
+        catch (x) { throw new Error('O navegador não deixa salvar a entrada. Libere os cookies deste site e tente de novo.'); }
+        location.replace('painel.html');
+      });
+    });
+    $('outro').addEventListener('click', () => com($('entrar'), 'Entrar', async () => { await enviar(); recado('Enviamos outro código. Use sempre o mais recente.'); }));
+    $('trocar').addEventListener('click', () => { $('entrar').hidden = true; $('pedir').hidden = false; recado(''); $('email').focus(); });
   </script>
 </body>
 </html>
